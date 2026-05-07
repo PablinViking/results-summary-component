@@ -1,0 +1,277 @@
+@use 'variables' as v;
+
+@property --bgr-btn-color1 {
+    syntax: '<color>';
+    initial-value: #{v.$dark-gray-blue};
+    inherits: false;
+}
+
+@property --bgr-btn-color2 {
+    syntax: '<color>';
+    initial-value: #{v.$dark-gray-blue};
+    inherits: false;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+    font-family: v.$primary-font;
+}
+
+body{
+    background-color: v.$white;
+
+    @media screen and (min-width:768px) {
+        background-color: v.$pale-blue;
+    }
+
+    main{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @media screen and (min-width:768px) {
+            flex-direction: row;
+            width: 736px;
+            height: 512px;
+            margin: 100px auto 70px;
+            background-color: v.$white;
+            border-radius: 30px;
+            box-shadow: 5px 5px 20px v.$light-lavender;
+        }
+
+        @media screen and (min-width:1024px){
+            margin: 150px auto 70px;
+        }
+
+        @media screen and (min-width:1440px){
+            margin: 284px auto 90px;
+        }
+
+
+
+        .result{
+            background: v.$light-slate-blue-bgr;
+            background: linear-gradient(0deg, v.$light-royal-blue-bgr 0%,  v.$light-slate-blue-bgr 100%);
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+            padding: 25px 60px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 52px 20px v.$pale-blue;
+            max-width: 550px;
+
+            @media screen and (min-width:768px) {
+                max-width: 368px;
+                height: 100%;
+                border-radius: 30px 30px 30px 30px;
+                padding: 40px 55px 55px;
+                box-shadow: none;
+            }
+
+
+            &__title{
+                color: v.$light-lavender;
+                font-size: 1.1em;
+                font-weight: 500;
+                margin-bottom: 24px;
+
+                @media screen and (min-width:768px) {
+                    font-size: 1.5em;
+                    font-weight: 700;
+                    margin-bottom: 35px;
+                }
+            }
+
+            &__score-container{
+                height: 140px;
+                width: 140px;
+                border-radius: 50%;
+                background: v.$violet-blue-circle;
+                background: linear-gradient(180deg, v.$violet-blue-circle 50%, v.$persian-blue-circle 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 25px;
+
+                @media screen and (min-width:768px){
+                    height: 200px;
+                    width: 200px;
+                }
+
+                .result__score{
+                    font-size: 3.5em;
+                    font-weight: 800;
+                    color: v.$white;
+
+                    @media screen and (min-width:768px){
+                        font-size: 4em;
+                    }
+                }
+
+                .result__of100{
+                    font-size: 0.95em;
+                    color: v.$light-lavender;
+                    font-weight: 500;
+
+                    @media screen and (min-width:768px){
+                        font-size: 1em;
+                    }
+                }
+            }
+
+            &__qualifying{
+                color: v.$white;
+                font-weight: 500;
+                margin-bottom: 12px;
+
+                @media screen and (min-width:768px){
+                    font-size: 1.8em;
+                    font-weight: 700;
+                    margin-bottom: 25px;
+                }
+            }
+
+            &__message{
+                font-size: 0.95em;
+                color: v.$light-lavender;
+                font-weight: 500;
+                
+                @media screen and (min-width:768px){
+                    font-size: 1.15em;
+                }
+            }
+        }
+
+        .summary{
+            padding: 25px 30px 30px;
+
+            @media screen and (min-width:768px){
+                height: 100%;
+                padding: 40px 40px 46px;
+            }
+
+            &__title{
+                font-size: 1.1em;
+                margin-bottom: 25px;
+                color: v.$dark-gray-blue;
+
+                @media screen and (min-width:768px){
+                    font-size: 1.4em;
+                    margin-bottom: 28px;
+                }
+            }
+
+            &__container{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                height: 56px;
+                width: 315px;
+                margin-bottom: 16px;
+                background-color: v.$pale-blue;
+                border-radius: 10px;
+                padding-left: 16px;
+                position: relative;
+
+                @media screen and (min-width:768px){
+                    width: 288px;
+                }
+            }
+
+            &__icon{
+                margin-right: 16px;
+            }
+
+            &__item{
+                font-size: 0.9em;
+                font-weight: 500;
+            }
+
+            &__item--Reaction{
+                color: v.$light-red;
+            }
+
+            &__item--Memory{
+                color: v.$orangey-yellow;
+            }
+
+            &__item--Verbal{
+                color: v.$green-teal;
+            }
+
+            &__item--Visual{
+                color: v.$cobalt-blue;
+            }
+            
+            &__of100{
+                font-size: 0.9em;
+                position: absolute;
+                right: 16px;
+                font-weight: 700;
+                color: v.$light-lavender;
+            }
+
+            &__score{
+                color: v.$dark-gray-blue;
+                font-weight: 700;
+            }
+
+            &__button{
+                width: 315px;
+                height: 56px;
+                border-radius: 25px;
+                color: v.$white;
+                font-size: 1em;
+                margin-top: 8px;
+                cursor: pointer;
+                background: linear-gradient(0deg, var(--bgr-btn-color1) 0%,  var(--bgr-btn-color2) 100%);
+                transition: --bgr-btn-color1 300ms, --bgr-btn-color2 300ms;
+
+                @media screen and (min-width:768px){
+                    width: 288px;
+                    margin-top: 25px;
+                }
+                
+                &:hover{
+                    --bgr-btn-color1: #{v.$light-royal-blue-bgr};
+                    --bgr-btn-color2: #{v.$light-slate-blue-bgr};
+                }
+
+                &:active{
+                    --bgr-btn-color1: #{v.$light-lavender};
+                    --bgr-btn-color2: #{v.$light-royal-blue-bgr};
+                }
+            }
+        }
+    }
+
+    .attribution{
+        text-align: center;
+        font-size: 0.7em;
+        margin: 25px 0;
+
+        &__p{
+            color: v.$dark-gray-blue;
+        }
+
+        &__a{
+            color: v.$cobalt-blue;
+
+            &:hover{
+                color: v.$light-slate-blue-bgr;
+                transition: 300ms;
+            }
+
+            &:active{
+                color: v.$light-lavender;
+            }
+        }
+    }
+}
